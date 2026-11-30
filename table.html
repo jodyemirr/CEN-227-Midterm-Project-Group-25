@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitap Tablosu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Ana Sayfa (Katalog)</a>
+            <a href="form.html">Yeni Kitap Ekle</a>
+            <a href="table.html" class="active">Kitap Tablosu</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h1>Kitap Tablosu</h1>
+
+        <!-- Arama ve Filtreleme -->
+        <section class="controls">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Kitap adı veya yazar ara..."
+            >
+
+            <select id="genreSelect">
+                <option value="all">Tüm Kategoriler</option>
+                <option value="Dystopian">Dystopian</option>
+                <option value="Felsefe">Felsefe</option>
+                <option value="Roman">Roman</option>
+                <option value="Bilim Kurgu">Bilim Kurgu</option>
+            </select>
+
+        </section>
+
+        <!-- Kitap Tablosu -->
+        <section class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kapak</th>
+                        <th>Kitap Adı</th>
+                        <th>Yazar</th>
+                        <th>Tür</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookTableBody">
+                    <!-- Kitaplar JS tarafından buraya eklenilecek -->
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/table.js"></script>
+
+</body>
+</html>

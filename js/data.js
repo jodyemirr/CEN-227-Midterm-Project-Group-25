@@ -65,3 +65,19 @@ function deleteBook(id) {
 
     saveBooks(updatedBooks);
 }
+
+function updateBook(id, updatedData) {
+    const books = getBooks();
+
+    const book = books.find(book => book.id === id);
+
+    if(!book) {
+        return false;
+    }
+
+    Object.assign(book, updatedData);
+    
+    saveBooks(books);
+
+    return true;
+}

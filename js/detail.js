@@ -19,6 +19,9 @@ else {
     document.getElementById("bookCover").src =
         book.coverImage || "images/default-book.jpg";
 
+    document.getElementById("rating").value = book.rating || "";
+    document.getElementById("review").value = book.review || "";
+
     const reviewForm = document.getElementById("reviewForm");
 
     reviewForm.addEventListener("submit", function(event) {
@@ -27,7 +30,26 @@ else {
         const rating = Number(document.getElementById("rating").value);
         const review = document.getElementById("review").value.trim();
 
-        console.log(rating);
-        console.log(review);
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+            alert("Please select a valid rating.");
+            return;
+        }
+        
+        if (review === "") {
+            alert("Please enter a valid review.");
+            return;
+        }
+
+        const isUpdated = updateBook(bookId, {
+            rating: rating,
+            review: review
+        });
+
+        if (isUpdated) {
+            alert("Review saved successfully!");
+        }
+        else {
+            alert("Book not found.");
+        }
     });
 }

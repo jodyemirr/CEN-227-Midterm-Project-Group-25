@@ -173,3 +173,21 @@ h1 {
 .book-info p {
   margin: 12px 0;
 }
+
+/* Responsive Book Detail Page */
+
+@media (max-width: 600px) {
+  .book-detail-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .book-info {
+    width: 100%;
+  }
+
+  #bookCover {
+    max-width: 100%;
+    height: auto;
+  }
+}

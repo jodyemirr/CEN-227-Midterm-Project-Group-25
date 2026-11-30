@@ -191,3 +191,46 @@ h1 {
     height: auto;
   }
 }
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.table-container th,
+.table-container td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.table-container th {
+    background-color: #333;
+    color: white;
+}
+
+.table-book-cover {
+    width: 55px;
+    height: 75px;
+    object-fit: cover;
+}
+
+.table-container tr:hover {
+    background-color: #f2f2f2;
+}
+
+.table-container a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.table-container a:hover {
+    text-decoration: underline;
+}

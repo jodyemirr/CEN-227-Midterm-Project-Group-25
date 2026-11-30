@@ -1,16 +1,17 @@
+// Tablo ve filtreleme elemanlarına erişir.
 const bookTableBody = document.getElementById("bookTableBody");
 const searchInput = document.getElementById("searchInput");
 const genreSelect = document.getElementById("genreSelect");
 
-
-// Kitapları tablonun içinde gösterir
+// Kitapları tabloya yerleştirir.
 function renderTable(booksArray) {
 
+    // Kitap bulunamadığında mesaj gösterir.
     if (!booksArray || booksArray.length === 0) {
         bookTableBody.innerHTML = `
             <tr>
-                <td colspan="5">
-                    Aradığınız kriterlere uygun kitap bulunamadı.
+                <td colspan="8">
+                    No books match your search criteria.
                 </td>
             </tr>
         `;
@@ -19,6 +20,7 @@ function renderTable(booksArray) {
 
     const html = booksArray.map(book => {
 
+        // Varsayılan kitap görselini ayarlar.
         const cover = book.coverImage || 'images/default-book.jpg';
 
         return `
@@ -38,7 +40,7 @@ function renderTable(booksArray) {
                 <td>${book.rating ? book.rating + "/5" : "Not Rated"}</td>
                 <td>
                     <a href="detail.html?id=${book.id}">
-                        Detayları Gör
+                        View Details
                     </a>
                 </td>
             </tr>
@@ -49,11 +51,10 @@ function renderTable(booksArray) {
     bookTableBody.innerHTML = html;
 }
 
-
-// Arama ve kategori filtreleme
+// Kitapları arama ve kategoriye göre filtreler.
 function filterBooks() {
 
-    const searchText = searchInput.value.toLowerCase();
+    const searchText = searchInput.value.trim().toLowerCase();
     const selectedGenre = genreSelect.value;
     const allBooks = getBooks();
     const filteredBooks = allBooks.filter(book => {
@@ -73,9 +74,9 @@ function filterBooks() {
     renderTable(filteredBooks);
 }
 
+// Arama ve filtreleme olaylarını günceller.
 searchInput.addEventListener("input", filterBooks);
 genreSelect.addEventListener("change", filterBooks);
 
-
-// Sayfa yüklenince tüm kitapları göster
+// Sayfa açıldığında tüm kitapları gösterir.
 renderTable(getBooks());

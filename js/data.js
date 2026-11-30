@@ -1,4 +1,4 @@
-
+// Başlangıç kitap verileri.
 const INITIAL_BOOKS = [
     {
         id: "b1a2c3-sample-1",
@@ -7,23 +7,24 @@ const INITIAL_BOOKS = [
         year: 1949,
         genre: "Dystopian",
         pageCount: 328,
-        status: "Okundu",
-        description: "Büyük Birader'in her şeyi izlediği otoriter bir gelecek tasviri.",
+        status: "Read",
+        description: "A depiction of an authoritarian future where Big Brother watches everything",
         coverImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlUp28qO6dWpgmo8FcE6iDUJKyiCigtozP28jwsFg5Vw&s=10"
     },
     {
         id: "b1a2c3-sample-2",
-        title: "Simyacı",
+        title: "The Alchemist",
         author: "Paulo Coelho",
         year: 1988,
-        genre: "Felsefe",
+        genre: "Philosophy",
         pageCount: 184,
-        status: "Okunuyor",
-        description: "Kendi Kişisel Menkıbesini arayan Endülüslü çoban Santiago'nun öyküsü.",
+        status: "Reading",
+        description: "The story of Santiago, an Andalusian shepherd searching for his Personal Legend.",
         coverImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa66XTon3a6Wpr0yKWi3PaPOMjrzyraqOmF8imUiCx-Q&s=10"
     }
 ];
 
+// Kayıtlı kitapları getirir.
 function getBooks() {
     const data = localStorage.getItem('books');
 
@@ -35,15 +36,18 @@ function getBooks() {
     return JSON.parse(data);
 }
 
+// Kitapları LocalStorage'a kaydeder.
 function saveBooks(books) {
     localStorage.setItem('books', JSON.stringify(books));
 }
 
+// ID ye göre kitap bulur.
 function getBookById(id) {
     const books = getBooks();
     return books.find(book => book.id === id);
 }
 
+// Yeni kitap ekler.
 function addBook(book) {
     const books = getBooks();
 
@@ -58,6 +62,7 @@ function addBook(book) {
     return newBook;
 }
 
+// ID ye göre kitap siler.
 function deleteBook(id) {
     const books = getBooks();
 
@@ -66,6 +71,7 @@ function deleteBook(id) {
     saveBooks(updatedBooks);
 }
 
+// Mevcut kitabın bilgilerini günceller.
 function updateBook(id, updatedData) {
     const books = getBooks();
 

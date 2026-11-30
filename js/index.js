@@ -1,11 +1,15 @@
+// Kitapları katalogda listeler.
 function renderBooks(booksArray) {
+
+    // Kitap bulunamadığında mesaj gönderir.
     if (!booksArray || booksArray.length === 0) {
-        bookContainer.innerHTML = '<p>Aradığınız kriterlere uygun kitap bulunamadı.</p>';
+        bookContainer.innerHTML = '<p>No books match your search criteria.</p>';
         return;
     }
 
     const html = booksArray.map(book => {
-        // Kapak resmi yoksa yedek görsel kullan
+        
+        // Kapak yoksa varsayılan görseli kullanır.
         const cover = book.coverImage || 'images/default-book.jpg';
 
         return `
@@ -13,9 +17,9 @@ function renderBooks(booksArray) {
                 <img src="${cover}" alt="${book.title}">
                 <div>
                     <h3>${book.title}</h3>
-                    <p><strong>Yazar:</strong> ${book.author}</p>
-                    <p><strong>Tür:</strong> ${book.genre}</p>
-                    <a href="detail.html?id=${book.id}">Detayları Gör</a>
+                    <p><strong>Author:</strong> ${book.author}</p>
+                    <p><strong>Genre:</strong> ${book.genre}</p>
+                    <a href="detail.html?id=${book.id}">View Details</a>
                 </div>
             </div>
         `;
@@ -24,11 +28,13 @@ function renderBooks(booksArray) {
     bookContainer.innerHTML = html;
 }
 
-const bookContainer = document.getElementById("bookContainer"); // ana sayfada gorunsun diye ekledim - ahmet
+// HTML elemanlarına erişir.
+const bookContainer = document.getElementById("bookContainer");
 
 const searchInput = document.getElementById("searchInput");
 const genreSelect = document.getElementById("genreSelect");
 
+// Kitapları ada yazara ve kategoriye göre filtreler.
 function filterBooks() {
     const searchText = searchInput.value.trim().toLowerCase();
     const selectedGenre = genreSelect.value;
@@ -49,7 +55,10 @@ function filterBooks() {
 
     renderBooks(filteredBooks);
 }
+
+// Sayfa açıldığında tüm kitapları listeler.
 renderBooks(getBooks());
 
+// Arama ve kategori değişikliklerini günceller.
 searchInput.addEventListener("input", filterBooks);
 genreSelect.addEventListener("change", filterBooks);

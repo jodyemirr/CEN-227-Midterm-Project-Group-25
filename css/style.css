@@ -234,3 +234,24 @@ h1 {
 .table-container a:hover {
     text-decoration: underline;
 }
+
+/* Book Review Form */
+
+#reviewForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#reviewForm button {
+  width: fit-content;
+  padding: 9px 18px;
+  border: 0;
+  background: #34495e;
+  color: white;
+  cursor: pointer;
+}
+
+#reviewForm button:hover {
+  background: #263746;
+}

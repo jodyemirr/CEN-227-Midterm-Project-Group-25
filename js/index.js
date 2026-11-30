@@ -1,4 +1,3 @@
-
 function renderBooks(booksArray) {
     if (!booksArray || booksArray.length === 0) {
         bookContainer.innerHTML = '<p>Aradığınız kriterlere uygun kitap bulunamadı.</p>';
@@ -26,4 +25,31 @@ function renderBooks(booksArray) {
 }
 
 const bookContainer = document.getElementById("bookContainer"); // ana sayfada gorunsun diye ekledim - ahmet
+
+const searchInput = document.getElementById("searchInput");
+const genreSelect = document.getElementById("genreSelect");
+
+function filterBooks() {
+    const searchText = searchInput.value.trim().toLowerCase();
+    const selectedGenre = genreSelect.value;
+
+    const allbooks = getBooks();
+
+    const filteredBooks = allbooks.filter(book => {
+        const matchesSearch =
+            book.title.toLowerCase().includes(searchText) ||
+            book.author.toLowerCase().includes(searchText);
+
+        const matchesGenre =
+            selectedGenre === "all" ||
+            book.genre === selectedGenre;
+
+        return matchesSearch && matchesGenre;
+    });
+
+    renderBooks(filteredBooks);
+}
 renderBooks(getBooks());
+
+searchInput.addEventListener("input", filterBooks);
+genreSelect.addEventListener("change", filterBooks);

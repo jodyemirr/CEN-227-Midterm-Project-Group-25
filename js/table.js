@@ -33,6 +33,9 @@ function renderTable(booksArray) {
                 <td>${book.title}</td>
                 <td>${book.author}</td>
                 <td>${book.genre}</td>
+                <td>${book.pageCount}</td>
+                <td>${book.status}</td>
+                <td>${book.rating ? book.rating + "/5" : "Not Rated"}</td>
                 <td>
                     <a href="detail.html?id=${book.id}">
                         Detayları Gör

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Detail & Review</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <header>
+        <nav>
+            <a href="index.html">Book Catalog</a>
+            <a href="form.html">Add New Book</a>
+            <a href="table.html">Reading History</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Book Detail & Review</h1>
+        <section id="bookDetail">
+
+            <div class="book-detail-layout">
+
+                <img id="bookCover" alt="Book Cover">
+                <div class="book-info">
+                    <h2 id="bookTitle"></h2>
+
+                    <p><strong>Author:</strong> <span id="bookAuthor"></span></p>
+                    <p><strong>Publication Year:</strong> <span id="bookYear"></span></p>
+                    <p><strong>Genre:</strong> <span id="bookGenre"></span></p>
+                    <p><strong>Page Count:</strong> <span id="bookPageCount"></span></p>
+                    <p><strong>Reading Status:</strong> <span id="bookStatus"></span></p>
+                </div>
+
+            </div>
+
+            <h3>Description</h3>
+            <p id="bookDescription"></p>
+
+            <hr>
+
+            <h3>Book Review</h3>
+
+            <form id="reviewForm">
+
+                <div class="form-group">
+                    <label for="rating">Rating</label>
+
+                    <select id="rating" required>
+                        <option value="">Select a rating</option>
+                        <option value="1">1 - Poor</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="3">3 - Good</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="5">5 - Excellent</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="review">Your Review</label>
+
+                    <textarea id="review" rows="5" placeholder="Write your thought about this book..." required></textarea>
+                </div>
+
+                <button type="submit">Save Review</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/detail.js"></script>
+</body>
+</html>

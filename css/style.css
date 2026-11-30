@@ -147,3 +147,29 @@ h1 {
     grid-column: auto;
   }
 }
+
+/* Book Detail Page */
+
+.book-detail-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+#bookCover {
+  width: 200px;
+  height: 300px;
+  object-fit: contain;
+}
+
+.book-info {
+  flex: 1;
+}
+
+.book-info h2 {
+  margin-top: 0;
+}
+
+.book-info p {
+  margin: 12px 0;
+}

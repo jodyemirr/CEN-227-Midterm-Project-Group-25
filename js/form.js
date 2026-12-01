@@ -34,6 +34,11 @@ bookForm.addEventListener("submit", function (event) {
     }
 
     // Yeni kitabı kaydeder.
+    if (newBook.title.includes("<") || newBook.title.includes(">")) {
+        alert("Book titles cannot contain < or >.");
+    return;
+    }
+
     addBook(newBook);
 
     // Başarı mesajını gösterir.

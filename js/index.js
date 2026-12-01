@@ -10,12 +10,7 @@ function renderBooks(booksArray) {
     const html = booksArray.map(book => {
         
         const cover = book.coverImage || 'images/default-book.jpg'; 
-        const title = book.title  //kitap ismi girerken strong girmemek için 
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;');
-
+        
         return `
             <div class="book-card">
                 <img src="${cover}" alt="${title}">

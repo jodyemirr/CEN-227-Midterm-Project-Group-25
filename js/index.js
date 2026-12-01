@@ -9,14 +9,18 @@ function renderBooks(booksArray) {
 
     const html = booksArray.map(book => {
         
-        // Kapak yoksa varsayılan görseli kullanır.
-        const cover = book.coverImage || 'images/default-book.jpg';
+        const cover = book.coverImage || 'images/default-book.jpg'; 
+        const title = book.title  //kitap ismi girerken strong girmemek için 
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
 
         return `
             <div class="book-card">
-                <img src="${cover}" alt="${book.title}">
+                <img src="${cover}" alt="${title}">
                 <div>
-                    <h3>${book.title}</h3>
+                    <h3>${title}</h3>
                     <p><strong>Author:</strong> ${book.author}</p>
                     <p><strong>Genre:</strong> ${book.genre}</p>
                     <a href="detail.html?id=${book.id}">View Details</a>

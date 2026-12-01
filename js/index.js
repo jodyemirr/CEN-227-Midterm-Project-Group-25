@@ -10,12 +10,12 @@ function renderBooks(booksArray) {
     const html = booksArray.map(book => {
         
         const cover = book.coverImage || 'images/default-book.jpg'; 
-        
+
         return `
             <div class="book-card">
-                <img src="${cover}" alt="${title}">
+                <img src="${cover}" alt="${book.title}">
                 <div>
-                    <h3>${title}</h3>
+                    <h3>${book.title}</h3>
                     <p><strong>Author:</strong> ${book.author}</p>
                     <p><strong>Genre:</strong> ${book.genre}</p>
                     <a href="detail.html?id=${book.id}">View Details</a>
